@@ -23,7 +23,7 @@ const D = {
 'Sound on':'音オン','Sound off':'音オフ',"This move didn't load. Try another.":'この動きは読み込めなかったよ。別のを試してね。','Ball':'ボール','Mugi the corgi':'コーギーのムギ',
 'Ask what you both see':'いっしょに見てるものを聞く','Read this, or say dance':'読ませる、または「ダンス」','Say something to Mugi':'ムギに話しかける','Looking…':'見てるよ…','What is it?':'これなに？',
 "She'll remember that dance.":'このダンス、覚えたよ。','Nothing new. She still knows the old one.':'新しくないね。前のを覚えてるよ。','Tap moves in order. Then remember.':'動きを順番にタップ。それから「覚える」。',
-'Teach a new dance':'新しいダンスを教える','Teach a dance':'ダンスを教える',
+'Teach a new dance':'新しいダンスを教える','Stop':'止める','She rolls over, very proud.':'ごろんして、とっても得意げ。','Good girl!':'いい子！','Teach a dance':'ダンスを教える',
 'Look':'見る','Trot':'足ぶみ','Zoom':'ダッシュ','Sit':'おすわり','Roll':'ごろん','Ears, a glance, a wag.':'耳、ちらっ、しっぽふりふり。','Steps in place.':'その場で足ぶみ。',
 'One fast circle, then a stop.':'すばやく一周して、ストップ。','Sits and offers a paw.':'おすわりして、お手。','Onto her back, then up.':'ごろんとして、起き上がる。',
 'Pink':'ピンク','Gold':'ゴールド','Wild':'野生色','Dark':'ブラック','Leucistic. The pink one.':'リューシスティック。ピンクの子。','Golden albino.':'ゴールデンアルビノ。','Wild type.':'野生型。','Melanoid. Almost black.':'メラノイド。ほぼ黒。',

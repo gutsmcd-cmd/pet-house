@@ -114,6 +114,9 @@ export default function Mugi() {
     if (/^(mugi|come|come here|here girl)\b/.test(lo) || /^(むぎ|ムギ|おいで)/.test(t)) return call()
     if (/^(house|home|mizu)\b/.test(lo) || lo.includes('go home')) return go(lo.startsWith('mizu') ? 'mizu' : 'house')
     if (lo.includes('dance') || lo.includes('ダンス')) return doDance()
+    if (/\bgood (girl|dog|corgi)\b/.test(lo) || /いい子|いいこ|えらい/.test(t)) { run.current += 1; play(move('roll')); setMsg('She rolls over, very proud.'); speak('Good girl!'); return }
+    const cmd = /^(sit|paw|roll|trot|look|zoom)\b/.exec(lo)?.[1] ?? (/おすわり|お手/.test(t) ? 'sit' : /ごろん/.test(t) ? 'roll' : null)
+    if (cmd) { run.current += 1; const m = move(cmd === 'paw' ? 'sit' : cmd); play(m); setMsg(m.line); return }
     if (lo.includes('apt') || t.includes('아파트') || t.includes('アパート')) {
       if (humRef.current) playClip(humRef.current); else { setMsg('Hum it first. A few seconds is enough.'); nodFor(4000) }
       return
@@ -223,6 +226,14 @@ export default function Mugi() {
     const p = { x: clamp((e.clientX - r.left) / r.width * 100, 8, 92), y: clamp((e.clientY - r.top) / r.height * 100, 16, 88) }
     ballRef.current = p; setBall(p)
   }
+  // Keyboard / screen reader: Enter or Space throws the ball somewhere new, and she chases it.
+  function ballKey(e) {
+    if (e.detail !== 0) return
+    const p = { x: 14 + Math.random() * 72, y: 22 + Math.random() * 60 }
+    ballRef.current = p; setBall(p)
+    const d = clamp((78 - p.y) / 55, 0, 1); setDist(d)
+    play(move(d > 0.35 ? 'zoom' : 'trot')); setMsg(d > 0.35 ? 'She chased it.' : 'She got the ball.')
+  }
   function ballUp(e) {
     e.stopPropagation(); if (!dragging.current) return; dragging.current = false
     const d = clamp((78 - ballRef.current.y) / 55, 0, 1); setDist(d)
@@ -259,8 +270,8 @@ export default function Mugi() {
               <video ref={vid} className="mugi-clip" key="clip" poster={clip.poster} playsInline loop muted={muted} onError={() => setBroken(true)} />
             </div>
           </div>
-          <button type="button" className="mugi-ball" style={{ left: `${ball.x}%`, top: `${ball.y}%` }} aria-label="Ball"
-            onPointerDown={ballDown} onPointerMove={ballMove} onPointerUp={ballUp} onPointerCancel={ballUp} />
+          <button type="button" className="mugi-ball" style={{ left: `${ball.x}%`, top: `${ball.y}%` }} aria-label="Ball" title="Ball"
+            onClick={ballKey} onPointerDown={ballDown} onPointerMove={ballMove} onPointerUp={ballUp} onPointerCancel={ballUp} />
         </div>
 
         <div className="dock">
